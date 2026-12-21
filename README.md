@@ -10,7 +10,7 @@
 [![React & MUI](https://img.shields.io/badge/React_19_·_MUI_9-007fff?style=flat-square&logo=mui&logoColor=white)](https://mui.com)
 [![Leaflet & CesiumJS](https://img.shields.io/badge/Leaflet_·_CesiumJS-199900?style=flat-square&logo=leaflet&logoColor=white)](https://cesium.com)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://shards.ingress.observer/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-22c55e?style=flat-square)](LICENSE)
 
 [Preview](#preview) · [Features](#features) · [Adding Data](#adding-data-to-project) · [Development](#development) · [Deployment](#cloudflare-pages-deployment) · [Upstream Sync](#upstream-sync) · [Configuration](#shards-configuration)
 
@@ -23,7 +23,7 @@ Interactive map of historic Ingress Shard and XM Anomaly data, deployed at [shar
 > [!TIP]
 > **Explore live at [shards.ingress.observer](https://shards.ingress.observer/)** or browse the **[2026 Year in Review](https://shards.ingress.observer/review/2026/)**.
 
-This is a fork of [ingress-shards/ingress-shards.github.io](https://github.com/ingress-shards/ingress-shards.github.io). Thanks to [Yeggstry](https://github.com/Yeggstry) and [Nick Young](https://github.com/neon-ninja) for the original project this builds on. The original MIT copyright and permission notice is retained in [LICENSE](LICENSE).
+This is a fork of [ingress-shards/ingress-shards.github.io](https://github.com/ingress-shards/ingress-shards.github.io). Thanks to [Yeggstry](https://github.com/Yeggstry) and [Nick Young](https://github.com/neon-ninja) for the original project this builds on. The upstream code remains under [MIT](LICENSE-MIT). Original changes contributed by the fork maintainer from this revision onward use [MITNC-1.0](LICENSE). Existing third-party licenses remain in force.
 
 ---
 
