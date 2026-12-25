@@ -107,7 +107,7 @@ To include new data on the shard map, make the following updates:
 
 ## Development
 
-For a prebuilt copy, download the map ZIP from the [latest release](https://github.com/imisshoenn/ingress-shards-i18n/releases/latest). The map is a static site. The Python geocoder and Node.js data processing scripts run at build time. Serve the extracted `dist/` directory at the configured public path. For a root deployment, build with `PUBLIC_PATH=/`.
+For a prebuilt copy, download the map ZIP from the [latest release](https://github.com/imisshoenn/ingress-shards-i18n/releases/latest). The map is a static site. The Python geocoder and Node.js data processing scripts run at build time. Starting with v0.5.3, the release ZIP serves from the site root. Run `python3 -m http.server 8000 --directory dist` after extraction and open http://localhost:8000/. For a custom subpath, set `PUBLIC_PATH` when building.
 
 
 ### Requirements
