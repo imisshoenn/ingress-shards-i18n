@@ -7,7 +7,7 @@
 **Interactive 2D and 3D map of historic Ingress Shard and XM Anomaly data.**
 
 [![Live App](https://img.shields.io/badge/live_app-shards.ingress.observer-0ea5e9?style=flat-square&logo=googlechrome&logoColor=white)](https://shards.ingress.observer/)
-[![Latest release](https://img.shields.io/github/v/release/ngaicde/ingress-shards-i18n?style=flat-square)](https://github.com/ngaicde/ingress-shards-i18n/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/roastane/ingress-shards-i18n?style=flat-square)](https://github.com/roastane/ingress-shards-i18n/releases/latest)
 [![React & MUI](https://img.shields.io/badge/React_19_·_MUI_9-007fff?style=flat-square&logo=mui&logoColor=white)](https://mui.com)
 [![Leaflet & CesiumJS](https://img.shields.io/badge/Leaflet_·_CesiumJS-199900?style=flat-square&logo=leaflet&logoColor=white)](https://cesium.com)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://shards.ingress.observer/)
@@ -107,7 +107,7 @@ To include new data on the shard map, make the following updates:
 
 ## Development
 
-For a prebuilt copy, download the map ZIP from the [latest release](https://github.com/ngaicde/ingress-shards-i18n/releases/latest). The map is a static site. The Python geocoder and Node.js data processing scripts run at build time. Serve the extracted `dist/` directory at the configured public path. For a root deployment, build with `PUBLIC_PATH=/`.
+For a prebuilt copy, download the map ZIP from the [latest release](https://github.com/roastane/ingress-shards-i18n/releases/latest). The map is a static site. The Python geocoder and Node.js data processing scripts run at build time. Serve the extracted `dist/` directory at the configured public path. For a root deployment, build with `PUBLIC_PATH=/`.
 
 
 ### Requirements
