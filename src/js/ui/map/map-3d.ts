@@ -82,6 +82,7 @@ const SETTLE_RENDER_MS = 4000;
 const TARGET_SIZE_METERS = 32;
 const TARGET_TERRAIN_OFFSET_METERS = 1.5;
 const PORTAL_HIT_SIZE_PIXELS = 30;
+const SERIES_LABEL_HEIGHT_METERS = 3_000_000;
 const SERIES_GLOBE_CAMERA_HEIGHT_METERS = 12_000_000;
 
 interface SelectablePolyline extends L.Polyline {
@@ -221,6 +222,8 @@ class View3D {
     show(): void {
         if (this.active) return;
         this.active = true;
+        document.addEventListener("pointerdown", this.dismissPickers, true);
+        document.addEventListener("keydown", this.dismissPickers);
         this.leafletMap.getContainer().style.visibility = "hidden";
         this.container.classList.add("map3d-active");
         reportViewMode("3d");
@@ -241,6 +244,9 @@ class View3D {
     hide(): void {
         if (!this.active) return;
         this.active = false;
+        document.removeEventListener("pointerdown", this.dismissPickers, true);
+        document.removeEventListener("keydown", this.dismissPickers);
+        this.closePickers();
         this.stopShardAnimations();
         if (getAnimationControlState().available) reportAnimationPlayback('ended');
         this.closePopup();
@@ -280,6 +286,10 @@ class View3D {
         scene.globe.depthTestAgainstTerrain = true;
         scene.globe.showGroundAtmosphere = true;
         scene.screenSpaceCameraController.minimumZoomDistance = 20;
+        // Cesium applies momentum only for coefficients below 1. A single
+        // large wheel event must not repeat across many frames of tile loads.
+        scene.screenSpaceCameraController.inertiaZoom = 1;
+        scene.screenSpaceCameraController.maximumZoomDistance = 30_000_000;
         scene.backgroundColor = getColorMode() === "dark"
             ? Color.fromCssColorString("#070b12")
             : Color.fromCssColorString("#b8d8ef");
@@ -341,6 +351,25 @@ class View3D {
             ? Color.fromCssColorString("#070b12")
             : Color.fromCssColorString("#b8d8ef");
     }
+
+    private closePickers(): void {
+        this.controlHost?.classList.remove("is-season-open");
+        this.waveControl?.classList.remove("is-open");
+        this.seasonToggle?.setAttribute("aria-expanded", "false");
+        this.waveToggle?.setAttribute("aria-expanded", "false");
+    }
+
+    private readonly dismissPickers = (event: PointerEvent | KeyboardEvent): void => {
+        const trigger = this.controlHost?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]');
+        if (!trigger) return;
+        if (event instanceof KeyboardEvent) {
+            if (event.key !== "Escape") return;
+            trigger.focus();
+        } else if (event.target instanceof Node && this.controlHost?.contains(event.target)) {
+            return;
+        }
+        this.closePickers();
+    };
 
     private createControlHost(): void {
         this.controlHost = document.createElement("div");
@@ -750,7 +779,14 @@ class View3D {
         if (seriesMarker) {
             if (canNavigate) this.clickActionByEntityId.set(entity.id, () => marker.fire("click"));
             void seriesPin?.ready.then(imageUrl => {
-                if (entity.billboard) entity.billboard.image = new ConstantProperty(imageUrl);
+                if (!entity.billboard || !seriesPin) return;
+                // At globe scale a city label can span several neighbouring sites.
+                // Reuse both textures as the camera moves, without a canvas redraw.
+                entity.billboard.image = new CallbackProperty(() => {
+                    const camera = this.viewer?.camera;
+                    return camera && camera.positionCartographic.height > SERIES_LABEL_HEIGHT_METERS
+                        ? seriesPin.compact : imageUrl;
+                }, false);
                 this.keepRendering();
             });
         }
@@ -1151,7 +1187,7 @@ function createSeriesMarkerImage(
     badge: string,
     winnerImageUrl?: string,
     label = "",
-): { initial: string; ready: Promise<string>; width: number; height: number } {
+): { initial: string; compact: string; ready: Promise<string>; width: number; height: number } {
     const canvas = document.createElement("canvas");
     const measurementContext = canvas.getContext("2d")!;
     measurementContext.font = "600 16px sans-serif";
@@ -1240,6 +1276,26 @@ function createSeriesMarkerImage(
         context.restore();
     };
 
+    // Keep the same bottom anchor and texture dimensions as the detailed pin.
+    context.save();
+    context.scale(2, 2);
+    context.translate(logicalWidth / 2, logicalHeight - 4);
+    context.beginPath();
+    context.moveTo(0, 0);
+    context.lineTo(-14, -24);
+    context.lineTo(14, -24);
+    context.closePath();
+    context.lineJoin = "round";
+    context.lineWidth = 5;
+    context.strokeStyle = "#ffffff";
+    context.stroke();
+    context.fillStyle = accentColor;
+    context.fill();
+    context.lineWidth = 2;
+    context.strokeStyle = "#142433";
+    context.stroke();
+    context.restore();
+    const compact = canvas.toDataURL("image/png");
     draw();
     const initial = canvas.toDataURL("image/png");
     const loadImage = (url?: string): Promise<HTMLImageElement | undefined> => new Promise(resolve => {
@@ -1256,7 +1312,7 @@ function createSeriesMarkerImage(
         draw(image, winnerImage);
         return canvas.toDataURL("image/png");
     });
-    return { initial, ready, width: markerWidth, height: markerHeight };
+    return { initial, compact, ready, width: markerWidth, height: markerHeight };
 }
 
 function rectangleAround(lng: number, lat: number, widthMeters: number, heightMeters: number): Rectangle {
