@@ -74,3 +74,10 @@ export function getSeriesGlobeCenter(locations: Array<{ lat: number; lng: number
     if (Math.hypot(sinLng, cosLng) < 1e-6) return [0, latitude];
     return [Math.atan2(sinLng, cosLng) * 180 / Math.PI, latitude];
 }
+
+/** Bounded, reversible wheel steps for a camera aimed at the globe centre. */
+export function centerZoomDistance(height: number, pixels: number, viewportHeight: number, limit: number): number {
+    if (!Number.isFinite(pixels) || viewportHeight <= 0 || height <= 0) return 0;
+    const step = Math.max(-1, Math.min(1, pixels / viewportHeight));
+    return height - Math.min(limit, height * 2 ** step);
+}

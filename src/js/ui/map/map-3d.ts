@@ -47,6 +47,7 @@ import { getAllSeriesIds, getSeriesMetadata } from "../../data/data-store.js";
 import { navigate } from "../../router.js";
 import { getSiteLayers } from "../site-renderer.js";
 import {
+    centerZoomDistance,
     getLinkArcOffsetMeters,
     PORTAL_CONTROL_RADIUS_METERS,
     getSeriesGlobeCenter,
@@ -290,6 +291,25 @@ class View3D {
         // large wheel event must not repeat across many frames of tile loads.
         scene.screenSpaceCameraController.inertiaZoom = 1;
         scene.screenSpaceCameraController.maximumZoomDistance = 30_000_000;
+
+        // For a centre pick the two surface normals coincide. Cesium's
+        // globe-scale cursor correction can then rotate around a zero axis.
+        // Dolly directly on that ray. Leave off-centre and terrain picks native.
+        scene.canvas.addEventListener("wheel", event => {
+            const camera = scene.camera;
+            const height = camera.positionCartographic.height;
+            if (height < 1_000_000 || !scene.screenSpaceCameraController.enableZoom) return;
+            const rect = scene.canvas.getBoundingClientRect();
+            if (Math.abs(event.clientX - rect.left - rect.width / 2) > 1 ||
+                Math.abs(event.clientY - rect.top - rect.height / 2) > 1) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+                : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? rect.height : 1;
+            camera.zoomIn(centerZoomDistance(height, event.deltaY * unit, rect.height,
+                scene.screenSpaceCameraController.maximumZoomDistance));
+            scene.requestRender();
+        }, { capture: true, passive: false });
         scene.backgroundColor = getColorMode() === "dark"
             ? Color.fromCssColorString("#070b12")
             : Color.fromCssColorString("#b8d8ef");

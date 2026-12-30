@@ -271,3 +271,16 @@ test("series overview markers use event artwork, controls, and hemisphere cullin
     assert.match(source, /getBoundTooltipHtml/);
     assert.match(seriesRenderer, /series\.upcoming_status/);
 });
+
+test("centre wheel zoom stays bounded and reverses after viewport changes", async () => {
+    const { centerZoomDistance } = await import("../src/js/ui/map/map-3d-geometry.js");
+    const limit = 30_000_000;
+    for (const size of [844, 1024, 768]) {
+        const start = 12_000_000;
+        const near = start - centerZoomDistance(start, -1200, size, limit);
+        assert.equal(near, start / 2);
+        assert.equal(near - centerZoomDistance(near, 1200, size, limit), start);
+    }
+    assert.equal(centerZoomDistance(limit, 1200, 768, limit), 0);
+    assert.equal(centerZoomDistance(limit, -1200, 0, limit), 0);
+});
