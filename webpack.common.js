@@ -52,6 +52,7 @@ export default (env, { appVersion }) => {
             type: 'filesystem',
             buildDependencies: {
                 config: [fileURLToPath(import.meta.url)],
+                reviews: reviewYears.map((year) => path.join(reviewDir, year, 'index.html')),
             },
         },
         module: {
@@ -159,7 +160,9 @@ export default (env, { appVersion }) => {
                     'og:url': { property: 'og:url', content: SITE_URL },
                     'og:title': { property: 'og:title', content: 'Ingress Shards Map' },
                     'og:description': { property: 'og:description', content: SITE_DESCRIPTION },
-                    'twitter:card': 'summary',
+                    'twitter:card': 'summary_large_image',
+                    'twitter:title': 'Ingress Shards Map',
+                    'twitter:description': SITE_DESCRIPTION,
                 }
             }),
             new CopyWebpackPlugin({
@@ -221,7 +224,7 @@ export default (env, { appVersion }) => {
                         to: 'images/',
                     },
                     {
-                        from: path.resolve(__dirname, 'docs/assets/shard-site.png'),
+                        from: path.resolve(__dirname, 'docs/assets/shards-preview.png'),
                         to: 'images/',
                     },
                     {
