@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="https://imisshoenn.com/projects/ingress-shards-map/#demo">Follow Shard 47</a> &nbsp;·&nbsp;
   <a href="https://shards.ingress.observer/">Explore seasons</a> &nbsp;·&nbsp;
   <a href="https://shards.ingress.observer/#/2026-apollo/helsinki">Replay Helsinki</a> &nbsp;·&nbsp;
   <a href="https://shards.ingress.observer/review/2026/">2026 in review</a> &nbsp;·&nbsp;
