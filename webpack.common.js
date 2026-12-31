@@ -77,6 +77,11 @@ export default (env, { appVersion }) => {
                     options: { postcssOptions: { plugins: ['@tailwindcss/postcss'] } },
                 },
                 {
+                    test: /\.woff2$/i,
+                    type: 'asset/resource',
+                    generator: { filename: 'fonts/[name][ext]' },
+                },
+                {
                     // Cesium's package.json only flags Source/Widgets CSS as having
                     // side effects, so production tree-shaking would otherwise drop
                     // the Build/Cesium/Widgets/widgets.css import and the 3D viewer
@@ -218,6 +223,10 @@ export default (env, { appVersion }) => {
                         from: path.resolve(__dirname, 'gen/data'),
                         to: 'data/',
                         noErrorOnMissing: true,
+                    },
+                    {
+                        from: path.resolve(__dirname, 'src/assets/fonts/*-LICENSE.txt'),
+                        to: 'fonts/[name][ext]',
                     },
                     {
                         from: path.resolve(__dirname, 'docs/assets/logo.png'),
