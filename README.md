@@ -50,7 +50,8 @@ Playback controls appear only when the current selection contains animated route
 
 **Season points** come from published results. Adding up the Shards or links in one city will not reproduce a season score.
 
-### Explore a season
+<details>
+<summary>More screenshots · Season map and globe</summary>
 
 <p align="center">
   <img src="docs/assets/series-overview-2d.jpg" width="820" alt="Season overview on the 2D map">
@@ -59,6 +60,8 @@ Playback controls appear only when the current selection contains animated route
 <p align="center">
   <img src="docs/assets/series-overview-3d.jpg" width="820" alt="Event sites on the 3D season globe">
 </p>
+
+</details>
 
 ## Run a copy
 
