@@ -1,21 +1,27 @@
-# Ingress Shards Map
+<p align="center">
+  <img src="docs/assets/logo.png" width="96" alt="Ingress Shards Map">
+</p>
 
-**Replay Ingress Shard events in 2D or 3D, one jump at a time.**
+<h1 align="center">Ingress Shards Map</h1>
 
-[![Live App](https://img.shields.io/badge/live_app-shards.ingress.observer-0ea5e9?style=flat-square&logo=googlechrome&logoColor=white)](https://shards.ingress.observer/)
-[![Latest release](https://img.shields.io/github/v/release/imisshoenn/ingress-shards-i18n?style=flat-square)](https://github.com/imisshoenn/ingress-shards-i18n/releases/latest)
-[![React & MUI](https://img.shields.io/badge/React_19_·_MUI_9-007fff?style=flat-square&logo=mui&logoColor=white)](https://mui.com)
-[![Leaflet & CesiumJS](https://img.shields.io/badge/Leaflet_·_CesiumJS-199900?style=flat-square&logo=leaflet&logoColor=white)](https://cesium.com)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020?style=flat-square&logo=cloudflarepages&logoColor=white)](https://shards.ingress.observer/)
-[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-22c55e?style=flat-square)](LICENSE)
+<p align="center">
+  Replay historical Ingress events one jump at a time, on a flat map or a 3D globe.
+</p>
 
-[Replay Helsinki](https://shards.ingress.observer/#/2026-apollo/helsinki) to follow a single wave, or explore the [year in review](https://shards.ingress.observer/review/2026/).
+<p align="center">
+  <a href="https://shards.ingress.observer/">Explore seasons</a> &nbsp;·&nbsp;
+  <a href="https://shards.ingress.observer/#/2026-apollo/helsinki">Replay Helsinki</a> &nbsp;·&nbsp;
+  <a href="https://shards.ingress.observer/review/2026/">2026 in review</a> &nbsp;·&nbsp;
+  <a href="https://github.com/imisshoenn/ingress-shards-i18n/releases/latest">Downloads</a>
+</p>
 
-![Helsinki in 2D with the second wave selected and faction scores alongside the map](docs/assets/site-wave-2d.jpg)
+<p align="center">
+  <img src="docs/assets/site-wave-2d.jpg" width="850" alt="Helsinki in 2D with wave two selected and faction scores visible">
+</p>
 
-## Follow one link
+## Follow a Shard through Helsinki
 
-1. Open the Helsinki example or search for a site in the [season overview](docs/assets/series-overview-2d.jpg).
+1. Open [Helsinki](https://shards.ingress.observer/#/2026-apollo/helsinki) or search for a site in the [season overview](docs/assets/series-overview-2d.jpg).
 2. Pick a wave. The map filters the routes while the score table keeps all waves visible for comparison.
 3. Press **Play**. Slow the replay to 0.5× or speed it up to 4×. Turn on looping to compare repeated jumps, or use the link filter to follow just one connection.
 4. Switch to **3D** for a different view of the same city. Zoom out to return to the [season globe](docs/assets/series-overview-3d.jpg).
@@ -24,24 +30,40 @@
 
 Playback controls appear only when the current selection contains animated routes. The map uses historical exports, so an empty view can also mean that no jumps were recorded for that wave.
 
+<p align="center">
+  <img src="docs/assets/site-terrain-3d.jpg" width="760" alt="Shard routes over terrain in the 3D view">
+</p>
+
 ## Read the results
 
 **Portal colour** follows the most recent relevant event, either the spawn alignment or the link used for the last jump. A portal can start neutral. Despawn alignment appears in its history without repainting the map.
 
-**Distance** uses the Haversine formula with a mean Earth radius of 6,371 km. **Season points** come from published results. Adding up the Shards or links in one city will not reproduce a season score.
+**Distance** uses the Haversine formula with a mean Earth radius of 6,371 km.
+
+**Season points** come from published results. Adding up the Shards or links in one city will not reproduce a season score.
 
 ## Run a copy
 
-For a prebuilt release, extract the map ZIP and serve the directory containing `index.html`. For an archive with a top-level `dist/` directory, run `python3 -m http.server 8000 --directory dist` and open [localhost:8000](http://localhost:8000/). The app is static. Basemap and terrain providers still require network access.
+Use a [release ZIP](https://github.com/imisshoenn/ingress-shards-i18n/releases/latest) to explore the map locally. Build from source to change the interface or add event data.
 
-For development, use Node.js LTS and [uv](https://docs.astral.sh/uv/). From the repository root:
+### Preview a release
+
+For a prebuilt release, extract the map ZIP and serve the directory containing `index.html`. For an archive with a top-level `dist/` directory, run `python3 -m http.server 8000 --directory dist` and open [localhost:8000](http://localhost:8000/).
+
+The app is static. Basemap and terrain providers still require network access.
+
+### Build from source
+
+Use Node.js LTS and [uv](https://docs.astral.sh/uv/). Run these commands from the repository root.
 
 ```sh
 npm ci
 uv run --with-requirements requirements.txt npm start
 ```
 
-The first start runs the Python geocoder, processes the event exports, validates them and computes statistics. Webpack then starts the local server. Run the data preparation step before type-checking a clean checkout.
+On first launch, the app runs the Python geocoder, processes the event exports, validates them and computes statistics. Webpack then starts the local server.
+
+Run the data preparation step before type-checking a clean checkout.
 
 ## Contribute an event
 
@@ -66,7 +88,9 @@ Validation rebuilds `gen/` and `dist/`. Inspect [the reports](docs/validation-an
 
 ## Maintain the map
 
-The [React interface](src/js/ui/react/) and [map renderers](src/js/ui/map/) share the event data. Keep 2D movement on one animation loop. In Cesium, request another frame after changing the scene. Run `npm run test:3d` after geometry or terrain changes, then try the nearest and farthest zoom levels in a browser.
+The [React interface](src/js/ui/react/) and [map renderers](src/js/ui/map/) share the event data. Keep 2D movement on one animation loop. In Cesium, request another frame after changing the scene.
+
+Run `npm run test:3d` after geometry or terrain changes, then try the nearest and farthest zoom levels in a browser.
 
 - **Build settings.** See [.secrets.example](.secrets.example). Without `CESIUM_ION_TOKEN`, 3D uses the WGS84 ellipsoid. Use a browser-safe, restricted token for World Terrain. `CARTO_API_KEY` applies to vector styles. Set `PUBLIC_PATH` for a custom base path and `SITE_URL` for canonical links.
 - **Publishing.** Cloudflare Pages builds `master` with `python -m pip install --prefer-binary -r requirements.txt && npm run build` and serves `dist/`. The [release workflow](.github/workflows/release.yml) publishes ZIP archives.
@@ -78,4 +102,6 @@ The [React interface](src/js/ui/react/) and [map renderers](src/js/ui/map/) shar
 
 This fork builds on [Ingress Shards](https://github.com/ingress-shards/ingress-shards.github.io) by [Yeggstry](https://github.com/Yeggstry) and [Nick Young](https://github.com/neon-ninja). Upstream code retains its [MIT licence](LICENSE-MIT). Original changes by the fork maintainer are covered by [MIT + NO CLAUDE](LICENSE).
 
-The 3D view draws inspiration from [iitc-next](https://github.com/homanw104/iitc-next). [Liquid Glass UI](src/js/ui/react/liquid-glass/LICENSE) retains its MIT licence and UI SDK its Apache-2.0 licence. Alternate faction symbols adapted from [cr0ybot/ingress-logos](https://github.com/cr0ybot/ingress-logos) use [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Ingress names and marks belong to their respective owners.
+The 3D view draws inspiration from [iitc-next](https://github.com/homanw104/iitc-next). [Liquid Glass UI](src/js/ui/react/liquid-glass/LICENSE) retains its MIT licence and UI SDK its Apache-2.0 licence.
+
+Alternate faction symbols adapted from [cr0ybot/ingress-logos](https://github.com/cr0ybot/ingress-logos) use [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Ingress names and marks belong to their respective owners.
