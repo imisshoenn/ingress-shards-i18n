@@ -5,7 +5,15 @@
 <h1 align="center">Ingress Shards Map</h1>
 
 <p align="center">
-  Replay historical Ingress events one jump at a time, on a flat map or a 3D globe.
+  Replay Ingress Shard events in 2D or 3D and follow each jump between portals.
+</p>
+
+<p align="center">
+  <a href="https://shards.ingress.observer/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fshards.ingress.observer%2F&amp;label=site&amp;up_message=live&amp;down_message=offline&amp;style=flat-square" alt="Website status for shards.ingress.observer"></a>
+  <a href="https://github.com/imisshoenn/ingress-shards-i18n/releases/latest"><img src="https://img.shields.io/github/v/release/imisshoenn/ingress-shards-i18n?style=flat-square&amp;label=release" alt="Latest GitHub release"></a>
+  <a href="https://github.com/imisshoenn/ingress-shards-i18n/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/imisshoenn/ingress-shards-i18n/release.yml?branch=master&amp;style=flat-square&amp;label=workflow" alt="GitHub Actions workflow on master"></a>
+  <a href="#follow-a-shard-through-helsinki"><img src="https://img.shields.io/badge/maps-2D%20%2B%203D-1565c0?style=flat-square" alt="maps 2D + 3D"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-40754c?style=flat-square" alt="license MITNC-1.0"></a>
 </p>
 
 <p align="center">
@@ -21,18 +29,18 @@
 
 ## Follow a Shard through Helsinki
 
-1. Open [Helsinki](https://shards.ingress.observer/#/2026-apollo/helsinki) or search for a site in the [season overview](docs/assets/series-overview-2d.jpg).
-2. Pick a wave. The map filters the routes while the score table keeps all waves visible for comparison.
+1. Open [Helsinki](https://shards.ingress.observer/#/2026-apollo/helsinki) and select the second wave to match the screenshot above.
+2. Compare the highlighted routes with the score table. The table keeps all waves visible even as the map filters the jumps.
 3. Press **Play**. Slow the replay to 0.5× or speed it up to 4×. Turn on looping to compare repeated jumps, or use the link filter to follow just one connection.
-4. Switch to **3D** for a different view of the same city. Zoom out to return to the [season globe](docs/assets/series-overview-3d.jpg).
-
-![Curved links between Helsinki portals in the 3D city view](docs/assets/site-terrain-3d.jpg)
-
-Playback controls appear only when the current selection contains animated routes. The map uses historical exports, so an empty view can also mean that no jumps were recorded for that wave.
+4. Switch to **3D** for a different view of the same city. Zoom out to return to the season globe.
 
 <p align="center">
-  <img src="docs/assets/site-terrain-3d.jpg" width="760" alt="Shard routes over terrain in the 3D view">
+  <img src="docs/assets/site-terrain-3d.jpg" width="820" alt="Curved links between Helsinki portals in the 3D city view">
 </p>
+
+To replay another city, search for it in the season overview.
+
+Playback controls appear only when the current selection contains animated routes. The map uses historical exports, so an empty view can also mean that no jumps were recorded for that wave.
 
 ## Read the results
 
@@ -41,6 +49,16 @@ Playback controls appear only when the current selection contains animated route
 **Distance** uses the Haversine formula with a mean Earth radius of 6,371 km.
 
 **Season points** come from published results. Adding up the Shards or links in one city will not reproduce a season score.
+
+### Explore a season
+
+<p align="center">
+  <img src="docs/assets/series-overview-2d.jpg" width="820" alt="Season overview on the 2D map">
+</p>
+
+<p align="center">
+  <img src="docs/assets/series-overview-3d.jpg" width="820" alt="Event sites on the 3D season globe">
+</p>
 
 ## Run a copy
 
@@ -65,6 +83,9 @@ On first launch, the app runs the Python geocoder, processes the event exports, 
 
 Run the data preparation step before type-checking a clean checkout.
 
+<details>
+<summary>Add an event and validate the results</summary>
+
 ## Contribute an event
 
 | Change | File or directory |
@@ -86,6 +107,11 @@ npm test
 
 Validation rebuilds `gen/` and `dist/`. Inspect [the reports](docs/validation-and-reporting.md) in `gen/reports/` before submitting data. Make corrections in the source exports or configuration so they survive the next build.
 
+</details>
+
+<details>
+<summary>Map rendering, publishing and upstream changes</summary>
+
 ## Maintain the map
 
 The [React interface](src/js/ui/react/) and [map renderers](src/js/ui/map/) share the event data. Keep 2D movement on one animation loop. In Cesium, request another frame after changing the scene.
@@ -97,6 +123,8 @@ Run `npm run test:3d` after geometry or terrain changes, then try the nearest an
 - **Upstream changes.** The [daily sync](.github/workflows/sync-upstream.yml) merges passing updates from the original project. Review the `upstream-sync` pull request when automatic integration fails. Changes to workflow files require a suitably scoped `SYNC_TOKEN`.
 
 [Published metadata](https://shards.ingress.observer/public/conf/series_metadata.json) · [Blueprints](https://shards.ingress.observer/public/conf/event_blueprints.json) · [Results](https://shards.ingress.observer/public/conf/series_results.json) · [Geocodes](https://shards.ingress.observer/public/conf/series_geocode.json) · [Version](https://shards.ingress.observer/public/conf/version.json)
+
+</details>
 
 ## Credits and licence
 
